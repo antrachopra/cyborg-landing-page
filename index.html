@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CYBERCORE — Frontier neural engineering, autonomous robotics, and bio-synthetic cybernetic hardware." />
+  <title>CYBERCORE // Synthetic Evolution &amp; Neural Architecture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@500;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated Neural Mesh Canvas Background -->
+  <canvas id="neural-bg" aria-hidden="true"></canvas>
+  <div class="cyber-grid-overlay" aria-hidden="true"></div>
+  <div class="ambient-glow glow-cyan" aria-hidden="true"></div>
+  <div class="ambient-glow glow-purple" aria-hidden="true"></div>
+
+  <!-- Top HUD Navigation -->
+  <header class="site-header" id="top-nav">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand-logo" aria-label="CYBERCORE Home">
+        <svg class="brand-mark" viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+          <polygon points="20,2 37,11 37,29 20,38 3,29 3,11" fill="none" stroke="currentColor" stroke-width="2" />
+          <polygon points="20,9 30,15 30,25 20,31 10,25 10,15" fill="rgba(0,240,255,0.12)" stroke="#00f0ff" stroke-width="1.5" />
+          <circle cx="20" cy="20" r="3.5" fill="#00f0ff" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">CYBERCORE</span>
+          <span class="brand-sub">NEURAL SYSTEMS // V4.9</span>
+        </div>
+      </a>
+
+      <div class="sys-status-pill" aria-label="System Status Online">
+        <span class="pulse-dot"></span>
+        <span>SYS: ONLINE // SYNC 99.98%</span>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#intro" class="nav-link">Overview</a>
+        <a href="#capabilities" class="nav-link">Systems</a>
+        <a href="#showcase" class="nav-link">Showcase</a>
+        <a href="#telemetry" class="nav-link">Telemetry</a>
+        <a href="#access" class="nav-link nav-cta">Initiate Link</a>
+      </nav>
+
+      <button class="mobile-menu-btn" id="mobile-menu-toggle" type="button" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+        <a href="#intro" class="mobile-link">01 // Overview</a>
+        <a href="#capabilities" class="mobile-link">02 // Systems</a>
+        <a href="#showcase" class="mobile-link">03 // Showcase</a>
+        <a href="#telemetry" class="mobile-link">04 // Telemetry</a>
+        <a href="#access" class="mobile-link mobile-cta">05 // Initiate Link</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hud-eyebrow reveal-on-load">
+            <span class="eyebrow-tag">PROTOCOL // MK-IX</span>
+            <span class="eyebrow-divider"></span>
+            <span class="eyebrow-loc">SECTOR 07 // BIO-SYNTHESIS</span>
+          </div>
+
+          <h1 class="hero-title reveal-on-load">
+            EVOLVE BEYOND
+            <span class="title-accent">THE BIOLOGICAL</span>
+          </h1>
+
+          <p class="hero-subtitle reveal-on-load">
+            CYBERCORE engineers sub-millisecond neural architectures, adaptive synthetic musculature, and quantum-encrypted cognitive interfaces built for the next century of human capability.
+          </p>
+
+          <div class="hero-actions reveal-on-load">
+            <a href="#showcase" class="btn btn-primary">
+              <span class="btn-glow"></span>
+              <span class="btn-label">Explore Hardware</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <button type="button" class="btn btn-secondary" id="open-diagnostic-btn">
+              <span class="btn-dot"></span>
+              <span>Run System Scan</span>
+            </button>
+          </div>
+
+          <div class="hero-telemetry-bar reveal-on-load">
+            <div class="mini-stat">
+              <span class="mini-label">SYNAPSE LATENCY</span>
+              <span class="mini-value">0.18 <small>ms</small></span>
+            </div>
+            <div class="mini-divider"></div>
+            <div class="mini-stat">
+              <span class="mini-label">CORE BANDWIDTH</span>
+              <span class="mini-value">4.2 <small>PB/s</small></span>
+            </div>
+            <div class="mini-divider"></div>
+            <div class="mini-stat">
+              <span class="mini-label">AEGIS INTEGRITY</span>
+              <span class="mini-value alert-accent">LOCKED</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Futuristic Cyborg Focal Point -->
+        <div class="hero-visual-wrap reveal-on-load" id="hero-parallax-frame">
+          <div class="hud-frame">
+            <span class="corner tl"></span>
+            <span class="corner tr"></span>
+            <span class="corner bl"></span>
+            <span class="corner br"></span>
+
+            <!-- Rotating SVG HUD Ring -->
+            <svg class="hud-reticle" viewBox="0 0 500 500" aria-hidden="true">
+              <circle cx="250" cy="250" r="228" fill="none" stroke="rgba(0,240,255,0.18)" stroke-width="1" stroke-dasharray="10 8" />
+              <circle cx="250" cy="250" r="198" fill="none" stroke="rgba(155,77,255,0.2)" stroke-width="1" stroke-dasharray="40 16 6 16" />
+              <path d="M 250 10 L 250 32 M 250 468 L 250 490 M 10 250 L 32 250 M 468 250 L 490 250" stroke="#00f0ff" stroke-width="1.5" />
+            </svg>
+
+            <div class="cyborg-image-stage">
+              <img src="assets/hero-cyborg.jpg" alt="CYBERCORE Series-9 Cybernetic Android Unit" class="cyborg-hero-img" />
+              <div class="scanline-sweep" aria-hidden="true"></div>
+              <div class="image-vignette" aria-hidden="true"></div>
+            </div>
+
+            <!-- Interactive Cyborg Callouts -->
+            <button type="button" class="cyborg-hotspot hotspot-visor" data-node="visor" aria-label="Inspect Optic Visor">
+              <span class="hs-ring"></span>
+              <span class="hs-core"></span>
+              <span class="hs-tag">OPTIC ARRAY V3</span>
+            </button>
+
+            <button type="button" class="cyborg-hotspot hotspot-spine" data-node="spine" aria-label="Inspect Neural Conduit">
+              <span class="hs-ring"></span>
+              <span class="hs-core"></span>
+              <span class="hs-tag">SYNAPSE CONDUIT</span>
+            </button>
+
+            <div class="hud-readout-panel" id="hero-node-readout">
+              <div class="readout-head">
+                <span class="readout-id" id="readout-code">UNIT // CX-09</span>
+                <span class="readout-badge">ACTIVE</span>
+              </div>
+              <p class="readout-desc" id="readout-text">Select a cybernetic node on the chassis to inspect live hardware diagnostics.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHORT INTRODUCTION SECTION -->
+    <section class="intro-section" id="intro">
+      <div class="container">
+        <div class="intro-grid reveal-up">
+          <div class="intro-left">
+            <span class="section-code">01 // THE SINGULARITY BRIDGE</span>
+            <h2 class="section-title">Where Silicon Precision Meets Living Intent</h2>
+            <p class="section-lead">
+              Traditional prosthetics and isolated AI platforms operate across a slow digital divide. CYBERCORE eliminates that boundary through solid-state photonic buses that translate neural impulses directly into kinetic and computational execution.
+            </p>
+            <div class="intro-pillars">
+              <div class="pillar-chip"><span class="chip-dot"></span>Zero-Rejection Bio-Alloy</div>
+              <div class="pillar-chip"><span class="chip-dot"></span>Sub-Millisecond Feedback</div>
+              <div class="pillar-chip"><span class="chip-dot"></span>On-Chip Quantum Encryption</div>
+            </div>
+          </div>
+
+          <div class="intro-right glass-panel">
+            <div class="hud-tabs" role="tablist" aria-label="Architecture Layers">
+              <button class="hud-tab active" role="tab" aria-selected="true" data-arch="synaptic">Synaptic Fabric</button>
+              <button class="hud-tab" role="tab" aria-selected="false" data-arch="enclave">Quantum Enclave</button>
+              <button class="hud-tab" role="tab" aria-selected="false" data-arch="alloy">Bio-Alloy Frame</button>
+            </div>
+            <div class="arch-display" id="arch-display">
+              <div class="arch-metric-row">
+                <span class="arch-key">ARCHITECTURE</span>
+                <span class="arch-val" id="arch-title">Photonic Neural Mesh (PNM-9)</span>
+              </div>
+              <p class="arch-copy" id="arch-desc">
+                128,000 parallel optical waveguides route motor and sensory telemetry between cortex implants and actuator arrays without thermal throttling.
+              </p>
+              <div class="arch-bars">
+                <div class="bar-item">
+                  <div class="bar-meta"><span>Throughput Efficiency</span><span id="arch-stat-1">98.4%</span></div>
+                  <div class="bar-track"><div class="bar-fill" id="arch-bar-1" style="width: 98.4%"></div></div>
+                </div>
+                <div class="bar-item">
+                  <div class="bar-meta"><span>Thermal Stability</span><span id="arch-stat-2">94.8%</span></div>
+                  <div class="bar-track"><div class="bar-fill violet" id="arch-bar-2" style="width: 94.8%"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORE FEATURES SECTION -->
+    <section class="capabilities-section" id="capabilities">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-code">02 // CORE ARCHITECTURE</span>
+          <h2 class="section-title">Four Pillars of Synthetic Intelligence</h2>
+          <p class="section-desc">Modular subsystems engineered to operate autonomously or fuse seamlessly into unified cybernetic units.</p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="feature-card reveal-up">
+            <div class="card-hud-top">
+              <span class="card-index">SYS // 01</span>
+              <span class="card-status">NOMINAL</span>
+            </div>
+            <div class="card-icon-box">
+              <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <circle cx="16" cy="16" r="5" />
+                <path d="M16 3v5M16 24v5M3 16h5M24 16h5M6.8 6.8l3.5 3.5M21.7 21.7l3.5 3.5M25.2 6.8l-3.5 3.5M10.3 21.7l-3.5 3.5" />
+              </svg>
+            </div>
+            <h3 class="card-title">Autonomous Neural Nets</h3>
+            <p class="card-text">Self-reconfiguring Cortex-X9 inference cores adapt in real time to sensory occlusion, dynamic terrain, and multi-agent coordination.</p>
+            <div class="card-footer">
+              <span class="spec-tag">1.4 PFLOPS EDGE</span>
+              <a href="#showcase" class="card-link">Inspect Module &rarr;</a>
+            </div>
+          </article>
+
+          <article class="feature-card reveal-up">
+            <div class="card-hud-top">
+              <span class="card-index">SYS // 02</span>
+              <span class="card-status">NOMINAL</span>
+            </div>
+            <div class="card-icon-box violet">
+              <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M10 6h12l4 7-10 14L6 13z" />
+                <path d="M6 13h20M16 6v21" />
+              </svg>
+            </div>
+            <h3 class="card-title">Bio-Mimetic Robotics</h3>
+            <p class="card-text">Electro-active polymer muscle fibers paired with carbon-titanium skeletal joints deliver fluid motion at 12x human torque density.</p>
+            <div class="card-footer">
+              <span class="spec-tag">620 Nm TORQUE</span>
+              <a href="#showcase" class="card-link">Inspect Module &rarr;</a>
+            </div>
+          </article>
+
+          <article class="feature-card reveal-up">
+            <div class="card-hud-top">
+              <span class="card-index">SYS // 03</span>
+              <span class="card-status">SYNCED</span>
+            </div>
+            <div class="card-icon-box">
+              <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M4 16h5l3-8 4 16 4-11 3 3h5" />
+              </svg>
+            </div>
+            <h3 class="card-title">Direct Neural Interface</h3>
+            <p class="card-text">Non-invasive cortical relay bridges intent and actuation at 0.18 ms latency with bidirectional haptic and proprioceptive feedback.</p>
+            <div class="card-footer">
+              <span class="spec-tag">0.18 ms LATENCY</span>
+              <a href="#showcase" class="card-link">Inspect Module &rarr;</a>
+            </div>
+          </article>
+
+          <article class="feature-card reveal-up">
+            <div class="card-hud-top">
+              <span class="card-index">SYS // 04</span>
+              <span class="card-status crimson">LOCKED</span>
+            </div>
+            <div class="card-icon-box crimson">
+              <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M16 3l10 4v8c0 7-4.5 11.5-10 14-5.5-2.5-10-7-10-14V7z" />
+                <circle cx="16" cy="15" r="3" />
+              </svg>
+            </div>
+            <h3 class="card-title">Cognitive Firewall</h3>
+            <p class="card-text">Aegis Quantum hardware enclaves isolate neural telemetry from external intrusion using lattice cryptography and zero-trust keys.</p>
+            <div class="card-footer">
+              <span class="spec-tag">POST-QUANTUM QKD</span>
+              <a href="#showcase" class="card-link">Inspect Module &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNOLOGY SHOWCASE SECTION -->
+    <section class="showcase-section" id="showcase">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-code">03 // HARDWARE SHOWCASE</span>
+          <h2 class="section-title">Next-Gen Cybernetic Assemblies</h2>
+        </div>
+
+        <div class="showcase-shell glass-panel reveal-up">
+          <div class="showcase-controls">
+            <div class="module-selector" role="tablist" aria-label="Hardware Modules">
+              <button type="button" class="module-btn active" data-module="core" role="tab" aria-selected="true">
+                <span class="mod-code">01</span>
+                <span>NEURAL CORE M-IV</span>
+              </button>
+              <button type="button" class="module-btn" data-module="exo" role="tab" aria-selected="false">
+                <span class="mod-code">02</span>
+                <span>VALKYRIE EXO MK-VII</span>
+              </button>
+              <button type="button" class="module-btn" data-module="optic" role="tab" aria-selected="false">
+                <span class="mod-code">03</span>
+                <span>OPTIC HUD V3</span>
+              </button>
+            </div>
+
+            <button type="button" class="xray-toggle" id="xray-toggle-btn" aria-pressed="false">
+              <span class="xray-led"></span>
+              <span>X-RAY SCHEMATIC</span>
+            </button>
+          </div>
+
+          <div class="showcase-stage">
+            <div class="showcase-visual" id="showcase-visual-box">
+              <img src="assets/neural-core.jpg" alt="CYBERCORE Hardware Module" id="showcase-img" />
+              <!-- Schematic SVG Overlay visible in X-Ray mode -->
+              <svg class="schematic-overlay" viewBox="0 0 600 420" aria-hidden="true">
+                <rect x="30" y="30" width="540" height="360" fill="none" stroke="#00f0ff" stroke-width="1" stroke-dasharray="6 4" />
+                <circle cx="300" cy="210" r="110" fill="none" stroke="#00f0ff" stroke-width="1.5" />
+                <circle cx="300" cy="210" r="65" fill="none" stroke="#9b4dff" stroke-width="1.2" stroke-dasharray="12 6" />
+                <line x1="80" y1="210" x2="520" y2="210" stroke="rgba(0,240,255,0.45)" stroke-width="1" />
+                <line x1="300" y1="50" x2="300" y2="370" stroke="rgba(0,240,255,0.45)" stroke-width="1" />
+                <rect x="245" y="155" width="110" height="110" fill="rgba(0,240,255,0.08)" stroke="#00f0ff" stroke-width="1.5" transform="rotate(45 300 210)" />
+                <text x="46" y="56" fill="#00f0ff" font-family="JetBrains Mono, monospace" font-size="12">SCHEMATIC // LAYER 04-A</text>
+                <text x="46" y="372" fill="#ff2e54" font-family="JetBrains Mono, monospace" font-size="12">THERMAL ENVELOPE: 31.4°C</text>
+              </svg>
+              <div class="visual-hud-caption" id="showcase-caption">RENDER // PHOTONIC CORE CHAMBER</div>
+            </div>
+
+            <div class="showcase-details">
+              <span class="detail-badge" id="mod-badge">QUANTUM PROCESSOR</span>
+              <h3 class="detail-title" id="mod-title">NEURAL CORE M-IV</h3>
+              <p class="detail-desc" id="mod-desc">
+                Suspended inside a cryogenic sapphire prism, the M-IV performs trillion-parameter spatial reasoning locally with zero cloud dependency.
+              </p>
+
+              <dl class="spec-table" id="mod-specs">
+                <div class="spec-row">
+                  <dt>Compute Density</dt>
+                  <dd id="spec-1">1,400 TOPS / Watt</dd>
+                </div>
+                <div class="spec-row">
+                  <dt>Substrate</dt>
+                  <dd id="spec-2">Monolithic Sapphire-Graphene</dd>
+                </div>
+                <div class="spec-row">
+                  <dt>Thermal Draw</dt>
+                  <dd id="spec-3">14.2 W Peak Load</dd>
+                </div>
+                <div class="spec-row">
+                  <dt>Security</dt>
+                  <dd id="spec-4">Aegis Hardware Root</dd>
+                </div>
+              </dl>
+
+              <div class="detail-actions">
+                <a href="#access" class="btn btn-primary btn-sm">Request Spec Sheet</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELEMETRY & METRICS SECTION -->
+    <section class="telemetry-section" id="telemetry">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-code">04 // LIVE METRICS</span>
+          <h2 class="section-title">System Performance Telemetry</h2>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-card reveal-up">
+            <span class="metric-label">SYNAPTIC RESPONSE</span>
+            <div class="metric-num"><span class="counter" data-target="0.18" data-decimals="2">0.00</span><span class="unit">ms</span></div>
+            <span class="metric-sub">99th percentile round-trip</span>
+          </div>
+          <div class="metric-card reveal-up">
+            <span class="metric-label">DATA THROUGHPUT</span>
+            <div class="metric-num"><span class="counter" data-target="4.2" data-decimals="1">0.0</span><span class="unit">PB/s</span></div>
+            <span class="metric-sub">Optical neural bus aggregate</span>
+          </div>
+          <div class="metric-card reveal-up">
+            <span class="metric-label">BIO-COMPAT INDEX</span>
+            <div class="metric-num"><span class="counter" data-target="99.99" data-decimals="2">0.00</span><span class="unit">%</span></div>
+            <span class="metric-sub">Clinical stability benchmark</span>
+          </div>
+          <div class="metric-card reveal-up">
+            <span class="metric-label">ACTIVE LAB NODES</span>
+            <div class="metric-num"><span class="counter" data-target="14820" data-decimals="0">0</span><span class="unit">+</span></div>
+            <span class="metric-sub">Autonomous units online</span>
+          </div>
+        </div>
+
+        <!-- Live Oscilloscope Monitor -->
+        <div class="oscilloscope-panel glass-panel reveal-up">
+          <div class="osc-header">
+            <div>
+              <span class="section-code">WAVEFORM MONITOR</span>
+              <h3 class="osc-title">Real-Time Neural Signal Stream</h3>
+            </div>
+            <div class="osc-channels" role="group" aria-label="Waveform Channel Selector">
+              <button type="button" class="channel-btn active" data-channel="alpha">ALPHA</button>
+              <button type="button" class="channel-btn" data-channel="gamma">GAMMA</button>
+              <button type="button" class="channel-btn" data-channel="synapse">SYNAPSE</button>
+            </div>
+          </div>
+          <div class="osc-canvas-wrap">
+            <canvas id="waveform-canvas" height="150"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALL TO ACTION / ACCESS TERMINAL -->
+    <section class="access-section" id="access">
+      <div class="container">
+        <div class="access-card glass-panel reveal-up">
+          <div class="access-copy">
+            <span class="section-code">05 // DEPLOYMENT ACCESS</span>
+            <h2 class="section-title">Initiate Your CYBERCORE Integration</h2>
+            <p class="section-lead">
+              Reserve priority hardware evaluation, SDK telemetry credentials, or private lab briefings with our systems engineering division.
+            </p>
+            <ul class="access-checklist">
+              <li>Full Neural SDK &amp; Hardware Emulator Suite</li>
+              <li>Encrypted Diagnostic Sandbox Credentials</li>
+              <li>Direct Architect Consultation (Mumbai &amp; Zurich Labs)</li>
+            </ul>
+          </div>
+
+          <form class="access-form" id="access-form" novalidate>
+            <div class="form-group">
+              <label for="operator-name">OPERATOR CALLSIGN / NAME</label>
+              <input type="text" id="operator-name" name="name" placeholder="e.g., Dr. A. Vance" required />
+            </div>
+            <div class="form-group">
+              <label for="operator-email">ENCRYPTED COMMS EMAIL</label>
+              <input type="email" id="operator-email" name="email" placeholder="operator@institute.org" required />
+            </div>
+            <div class="form-group">
+              <label for="integration-track">DEPLOYMENT TRACK</label>
+              <select id="integration-track" name="track">
+                <option value="neural-sdk">Neural Core M-IV Evaluation</option>
+                <option value="robotics">Valkyrie Exoskeleton Program</option>
+                <option value="enterprise">Aegis Cognitive Security</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" id="submit-access-btn">
+              <span class="btn-glow"></span>
+              <span class="btn-label">Transmit Access Request</span>
+            </button>
+            <div class="form-feedback" id="form-feedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#hero" class="brand-logo">
+          <svg class="brand-mark" viewBox="0 0 40 40" width="30" height="30" aria-hidden="true">
+            <polygon points="20,2 37,11 37,29 20,38 3,29 3,11" fill="none" stroke="currentColor" stroke-width="2" />
+            <circle cx="20" cy="20" r="4" fill="#00f0ff" />
+          </svg>
+          <span class="brand-name">CYBERCORE</span>
+        </a>
+        <p class="footer-tagline">Advancing cybernetic synthesis, autonomous robotics, and human-machine unity since 2026.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>SYSTEMS</h4>
+        <a href="#intro">Singularity Bridge</a>
+        <a href="#capabilities">Neural Networks</a>
+        <a href="#showcase">Hardware Showcase</a>
+        <a href="#telemetry">Live Telemetry</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>PROTOCOLS</h4>
+        <a href="#access">Lab Access</a>
+        <a href="#capabilities">Aegis Security</a>
+        <a href="#showcase">Valkyrie Exo</a>
+        <a href="#hero">Diagnostic Scan</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>NETWORKS</h4>
+        <div class="social-links">
+          <a href="#access" class="social-pill" aria-label="GitHub Repository">GH</a>
+          <a href="#access" class="social-pill" aria-label="X / Telemetry Feed">X</a>
+          <a href="#access" class="social-pill" aria-label="LinkedIn">IN</a>
+          <a href="#access" class="social-pill" aria-label="Discord Relay">DC</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>&copy; 2026 CYBERCORE DYNAMICS. ALL RIGHTS RESERVED.</span>
+      <span class="footer-node">NODE // IITB-TECHFEST-01 // STATUS: GREEN</span>
+    </div>
+  </footer>
+
+  <!-- Interactive Diagnostic Modal -->
+  <div class="hud-modal" id="diagnostic-modal" role="dialog" aria-modal="true" aria-labelledby="diag-modal-title" hidden>
+    <div class="hud-modal-backdrop" id="diag-backdrop"></div>
+    <div class="hud-modal-panel glass-panel">
+      <div class="modal-head">
+        <span class="section-code">SYSTEM DIAGNOSTIC // CX-09</span>
+        <button type="button" class="modal-close" id="close-diagnostic-btn" aria-label="Close Diagnostic">&times;</button>
+      </div>
+      <h3 id="diag-modal-title">Neural Hardware Integrity Scan</h3>
+      <div class="diag-log" id="diag-log"></div>
+      <div class="diag-progress-track">
+        <div class="diag-progress-bar" id="diag-progress-bar"></div>
+      </div>
+      <div class="modal-foot">
+        <span class="diag-status-text" id="diag-status-text">Ready to initialize...</span>
+        <button type="button" class="btn btn-primary btn-sm" id="rerun-diag-btn">Re-Run Scan</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
